@@ -163,6 +163,16 @@ st.markdown(
 # ---------------------------------------------------------------------------
 # Sidebar Filters (Disease-first hierarchy)
 # ---------------------------------------------------------------------------
+def _clear_filters() -> None:
+    """Restore defaults before Streamlit rebuilds the sidebar widgets."""
+    st.session_state["dd_disease_filter"] = "All"
+    st.session_state["dd_domain_filter"] = "All"
+    st.session_state["dd_form_filter"] = "All"
+    st.session_state["dd_excel_tab_filter"] = "All"
+    st.session_state["dd_type_filter"] = "All"
+    st.session_state["dd_search"] = ""
+
+
 with st.sidebar:
     st.header("Filters")
 
@@ -230,8 +240,7 @@ with st.sidebar:
     st.markdown("---")
 
     # Reset button
-    if st.button("Clear All Filters", key="dd_reset"):
-        st.rerun()
+    st.button("Clear All Filters", key="dd_reset", on_click=_clear_filters)
 
     # Contact info
     render_sidebar_footer()
